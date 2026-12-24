@@ -311,8 +311,8 @@
     /* Lector v3 (rediseño): capa de presentación sobre este motor; no cambia el texto ni el avance. */
     window.BOOKCLUB_LECTOR_META = payload.meta || {};
     window.BOOKCLUB_LECTOR_READER = { identidad_visual: payload.reader.identidad_visual || null };
-    var lectorV3 = document.createElement('script'); lectorV3.src = './lector-v3.js';
-    document.body.appendChild(lectorV3);
+    var hoja27 = document.createElement('link'); hoja27.rel = 'stylesheet'; hoja27.href = '../assets/lector27.css'; document.head.appendChild(hoja27);
+    ['../assets/bc27.js', './lector-v3.js'].forEach(function (src) { var s = document.createElement('script'); s.src = src; s.async = false; document.body.appendChild(s); });
     if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('../sw.js').catch(function () {}); });
     function refrescar() { if (typeof cargarProg==='function') { cargarProg(); if (typeof pintarProg==='function') pintarProg(); } }
     window.addEventListener('bookclub-sync-ready', refrescar);

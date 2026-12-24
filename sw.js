@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'bookclub-v34-voz-latina';
+const CACHE_VERSION = 'bookclub-v35-diseno-2027';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const CORE_ASSETS = [
@@ -28,8 +28,21 @@ const CORE_ASSETS = [
   './libros/bookclub-editorial-template.v1.json',
   '/biblioteca/',
   './manifest.webmanifest',
-  './assets/icons/icon-192.png',
-  './assets/icons/icon-512.png',
+  './assets/bc27.css',
+  './assets/bc27.js',
+  './assets/lector27.css',
+  './assets/icons/bc27-32.png',
+  './assets/icons/bc27-180.png',
+  './assets/icons/bc27-192.png',
+  './assets/icons/bc27-512.png',
+  './assets/icons/bc27-android-512.png',
+  './assets/portadas-2027/jesus-es.webp',
+  './assets/portadas-2027/elimina-la-prisa.webp',
+  './assets/portadas-2027/gana-la-guerra-en-tu-mente.webp',
+  './assets/portadas-2027/enciende-tu-cerebro.webp',
+  './assets/portadas-2027/como-esta-tu-alma.webp',
+  './assets/portadas-2027/asegure-el-exito-en-su-matrimonio-antes-de-casarse.webp',
+  './assets/portadas-2027/practica-el-camino.webp',
   './assets/previews/bookclub.jpg',
   './assets/previews/gana-la-guerra-en-tu-mente-biblioteca.jpg',
   './assets/previews/elimina-la-prisa-biblioteca.jpg',
@@ -98,11 +111,11 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (request.mode === 'navigate' || url.pathname.endsWith('/libros.json') || url.pathname.includes('/libros/')) {
+  if (request.mode === 'navigate' || url.pathname.endsWith('/libros.json') || url.pathname.includes('/libros/') || /\/assets\/[^/]+\.(css|js)$/.test(url.pathname)) {
     event.respondWith(networkFirst(request));
     return;
   }
-  if (url.pathname.includes('/assets/icons/') || url.pathname.includes('/assets/previews/') || url.pathname.endsWith('/manifest.webmanifest')) {
+  if (url.pathname.includes('/assets/icons/') || url.pathname.includes('/assets/previews/') || url.pathname.includes('/assets/portadas-2027/') || url.pathname.endsWith('/manifest.webmanifest')) {
     event.respondWith(cacheFirst(request));
   }
 });

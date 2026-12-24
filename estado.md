@@ -1,10 +1,20 @@
 # Estado del proyecto — BOOKCLUB
 
-Última actualización: 12 de noviembre de 2026.
+Última actualización: 24 de diciembre de 2026.
 
 ## En una línea
 
 El rediseño v3 está **publicado y funcionando** en https://bookclublhscol.netlify.app: landing, app, lector con ideas y audio, e ideas en 1 minuto.
+
+## Diseño 2027 (24-12-2026) · en copia, SIN publicar
+
+Rama `diseno-2027`. Aprobado por Juan en muestras; falta que recorra la copia y diga «publica».
+
+- Colores planos, azul noche y crema, un color por libro; portadas nuevas (`assets/portadas-2027`), lámpara siempre, sin expediciones ni «Gratis».
+- `assets/bc27.css` (entrada y app), `assets/bc27.js` (color, portada y dibujo de cada libro), `assets/lector27.css` y `libros/lector-v3.js` (lectura en bloques de color y voz por frases).
+- Tableta: es la vista más cuidada (Juan, 24-12), de pie y acostada.
+- No cambian los textos de los resúmenes, ni las claves de avance, ni el ingreso con Google.
+- Libro nuevo: agregar su color, portada y dibujo en `bc27.js`; si no, toma un color de la paleta y su imagen de siempre.
 
 ## Historial reciente
 

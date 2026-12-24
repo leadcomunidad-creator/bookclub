@@ -2,6 +2,8 @@
 
 Guía para trabajar en este repositorio. Léela antes de tocar código.
 
+> **Diseño 2027 (24-12-2026):** en colores, letras, portadas, rótulos y expediciones manda lo aprobado por Juan (ver `estado.md`), por encima de lo que diga este archivo del diseño v3. BOOKCLUB es independiente de THE WAY. Las reglas de datos y de textos siguen iguales.
+
 ## Qué es
 
 BOOKCLUB es la biblioteca de El College: resúmenes de libros para leer con propósito. Mensaje central: «Libros que te acercan a Jesús.».
