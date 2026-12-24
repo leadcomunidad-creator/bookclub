@@ -74,3 +74,9 @@ Las 7 «ideas en 1 minuto» las aprobó Juan tal como venían en el prototipo.
 - `MIGRACION_JSON_OTROS_LIBROS_VALIDACION.md` y `PILOTO_JSON_GANA_LA_GUERRA_VALIDACION.md` describen la migración a JSON de octubre; son históricos.
 - La excepción `SLUG_PROGRESO` (`gana-guerra`) se mantiene por compatibilidad con avances antiguos.
 - `acceso.html` y `README.md` no se revisaron en el rediseño.
+
+## 24-12-2026 · Forma de app (diseño 2027, sin publicar)
+- «Hoy» es una mesa de lectura: lámpara de escritorio, el libro que se lee sobre otros dos del estante y ventana (luna de noche, sol de día). La práctica y la idea son papeles sobre la mesa. Escena y objetos del menú: `assets/escena27.js`.
+- El menú va abajo en todas las pantallas, también en PC, con los objetos parados en el borde de la mesa. No copiar la barra de STARS.
+- Descubrir pasa de lado. «Mapa» en el lector muestra el libro por partes. Sin pie de página dentro de la app.
+- Al abrir un libro queda tapado hasta que carga el lector nuevo, para que no se vea el diseño anterior.

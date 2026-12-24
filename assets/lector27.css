@@ -161,7 +161,7 @@ body.bc3:not(.dark) .bc3-toc .n{color:var(--libro-n,var(--libro))}
 .bc3-tm{justify-self:end;font-variant-numeric:tabular-nums}
 @media(max-width:350px){.bc3-ct{gap:8px}}
 @media(min-width:640px){.bc3-ct{gap:26px;font-size:18px}.bc3-audio .bc3-vel{font-size:18px;min-height:46px;padding:0 18px}.bc3-top .bc3-ib{width:48px;height:48px}.bc3-top button{font-size:18px}.bc3-der{gap:10px}}
-@media(min-width:640px) and (max-width:959px){.bc3-top-in{padding:0 24px}.bc3-toc.abierto{columns:2;column-gap:28px;padding:44px 48px}.bc3-toc h2,.bc3-toc .bc3-de{column-span:all}.bc3-toc button.it{break-inside:avoid}.bc3-toc h2{font-size:60px}.bc3-toc button.it{font-size:19px;padding:13px 10px}.bc3-toc .cero{column-span:all;display:block}}
+@media(min-width:640px) and (max-width:959px){.bc3-top-in{padding:0 24px}.bc3-toc.abierto{padding:44px 48px}.bc3-ruta{columns:2;column-gap:28px}.bc3-toc h2,.bc3-toc .bc3-de{column-span:all}.bc3-toc button.it{break-inside:avoid}.bc3-toc h2{font-size:60px}.bc3-toc button.it{font-size:19px;padding:13px 10px}.bc3-toc .cero{column-span:all;display:block}}
 
 /* Al seleccionar texto */
 .bc3-sel{position:fixed;z-index:10001;display:flex;gap:2px;padding:6px;border-radius:99px;background:var(--N);color:var(--K);border:1.5px solid var(--K);transform:translate(-50%,-100%)}
@@ -208,3 +208,15 @@ body.bc3 #portada>:not(.b27-port){display:none!important}
   .b27-sig h2{font-size:56px}
 }
 @media (prefers-reduced-motion:reduce){.pagina{scroll-behavior:auto!important}}
+
+/* Mapa del libro: recorrido por partes */
+.bc3-top button.bc3-mapa{width:auto;padding:0 18px 0 14px;display:inline-flex;align-items:center;gap:8px;border-radius:99px}
+@media(min-width:960px){.bc3-top button.bc3-mapa{display:none}}
+.bc3-toc .bc3-parte{font:700 17px/1.15 var(--tit);letter-spacing:-.02em;margin:24px 8px 8px;padding-top:16px;border-top:1.5px solid var(--raya);color:inherit;text-transform:none}
+.bc3-toc .bc3-parte small{display:block;font:500 14px/1.3 var(--ui);letter-spacing:0;margin-bottom:3px}
+.bc3-toc .n{position:relative}
+.bc3-toc .n i{display:block;width:12px;height:12px;border-radius:50%;border:2.5px solid currentColor;margin-left:2px}
+.bc3-toc button.it.hecho .n i{background:currentColor}
+.bc3-toc button.it.hecho>span:last-child::after{content:" ✓";font-weight:800}
+@media(min-width:640px) and (max-width:959px){.bc3-toc .bc3-parte{font-size:21px;break-after:avoid;break-inside:avoid}}
+.bc3-toc .bc3-corte{border:0;border-top:1.5px solid var(--raya);margin:18px 8px 10px}

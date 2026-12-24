@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'bookclub-v35-diseno-2027';
+const CACHE_VERSION = 'bookclub-v36-diseno-2027';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const CORE_ASSETS = [
@@ -30,6 +30,7 @@ const CORE_ASSETS = [
   './manifest.webmanifest',
   './assets/bc27.css',
   './assets/bc27.js',
+  './assets/escena27.js',
   './assets/lector27.css',
   './assets/icons/bc27-32.png',
   './assets/icons/bc27-180.png',
