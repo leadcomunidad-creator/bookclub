@@ -112,7 +112,7 @@
   }
   function armarToc() {
     var panel = $('menu-panel');
-    var h = '<h2>Mapa del libro</h2><p class="bc3-de" id="bc3-cuanto"></p><div class="bc3-ruta">';
+    var h = '<h2>Mapa del libro</h2><p class="bc3-de" id="bc3-cuanto"></p><button type="button" class="bc3-aport" data-pag="portada"><img alt="" src="../' + esc(BC27.portada(SLUG, META.preview_imagen)) + '"><span>Volver a la portada</span></button><div class="bc3-ruta">';
     if (panel) {
       var visto = {}, de = partesDelMapa(), antes = null;
       Array.prototype.forEach.call(panel.querySelectorAll('.menu-item'), function (el) {
@@ -514,7 +514,7 @@
   };
   $('bc3-btn-toc').onclick = function () { abrirToc(!toc.classList.contains('abierto')); };
   toc.addEventListener('click', function (e) {
-    var b = e.target.closest('button.it'); if (b) { abrirToc(false); window.irA(b.dataset.pag); return; }
+    var b = e.target.closest('[data-pag]'); if (b) { abrirToc(false); window.irA(b.dataset.pag); return; }
     var z = e.target.closest('#bc3-cero');
     if (z && typeof window.reiniciarAvance === 'function') {
       if (z.dataset.seguro !== '1') { z.dataset.seguro = '1'; z.textContent = '¿Borrar tu avance? Toca otra vez'; setTimeout(function () { z.dataset.seguro = ''; z.textContent = 'Empezar el libro de cero'; }, 4000); return; }

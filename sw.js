@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'bookclub-v36-diseno-2027';
+const CACHE_VERSION = 'bookclub-v37-diseno-2027';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const CORE_ASSETS = [

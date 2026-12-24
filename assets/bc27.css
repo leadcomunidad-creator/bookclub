@@ -149,11 +149,11 @@ body.descubrir{overflow:hidden}
 /* Estante */
 .mueble{border-radius:var(--r);background:var(--surface);overflow:hidden;padding:0 clamp(12px,3vw,32px) 8px}
 .grupo{position:relative;padding-top:24px}
-.grupo.lit{padding-top:78px}
+.grupo.lit .repisas{padding-top:var(--cae)}.mueble{--lamp:196px;--cae:calc(var(--lamp)*.5667 - 22px)}
 .grupo-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:16px}
 .grupo-head h3{font-size:1.5rem;letter-spacing:-.03em;font-weight:700}
 .grupo-head span{font-size:.98rem;color:var(--ink-3)}
-.lampara{position:absolute;left:50%;top:0;transform:translateX(-50%);width:150px;height:58px}
+.lampara{position:absolute;left:50%;top:48px;transform:translateX(-50%);width:var(--lamp);height:calc(var(--lamp)*.5667);overflow:visible;pointer-events:none}
 .lc{stroke:var(--ink)}.ls{fill:var(--ink)}.lb{fill:var(--M)}
 .lomos{display:flex;align-items:flex-end;gap:5px;min-height:var(--rh,230px);padding:12px 4px 0}
 .grupo.lit .lomos{justify-content:center}
@@ -350,3 +350,6 @@ body.en-hoy{overflow-x:clip}body.en-hoy .header{background:none}
 @media(min-width:640px){.idea-body h2{font-size:clamp(2rem,min(8.6vw,8.4dvh),5rem)}.idea-body p{font-size:clamp(1rem,2.5dvh,1.35rem)}.idea-body{gap:clamp(8px,2dvh,22px)}}
 @media(min-width:640px) and (max-height:800px){.idea-in{padding-block:16px 8px}.segs{margin-bottom:10px}.idea-acc .btn{min-height:50px}.mini{width:44px}}
 @media(min-width:1000px) and (orientation:landscape) and (max-height:700px){.papeles{padding-top:18px}.papel{padding:12px 18px 18px;gap:5px}.papel b{font-size:1.15rem;-webkit-line-clamp:2}.papel .k{font-size:.92rem}.mesa27{padding-bottom:calc(var(--tb) + 8px)}}
+/* Biblioteca: la lámpara del estante, en proporción con los libros */
+@media(min-width:640px){.mueble{--lamp:290px}.lampara{top:44px}}
+@media(min-width:1000px) and (max-height:900px){.mueble{--lamp:250px}.lampara{top:34px}.pagina{padding-top:14px;gap:18px}.pagina .titulo{font-size:clamp(2.6rem,7.4vh,4rem)}}
