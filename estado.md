@@ -1,10 +1,20 @@
 # Estado del proyecto — BOOKCLUB
 
-Última actualización: 12 de noviembre de 2026.
+Última actualización: 24 de diciembre de 2026.
 
 ## En una línea
 
 El rediseño v3 está **publicado y funcionando** en https://bookclublhscol.netlify.app: landing, app, lector con ideas y audio, e ideas en 1 minuto.
+
+## Diseño 2027 (24-12-2026) · en copia, SIN publicar
+
+Rama `diseno-2027`. Aprobado por Juan en muestras; falta que recorra la copia y diga «publica».
+
+- Colores planos, azul noche y crema, un color por libro; portadas nuevas (`assets/portadas-2027`), lámpara siempre, sin expediciones ni «Gratis».
+- `assets/bc27.css` (entrada y app), `assets/bc27.js` (color, portada y dibujo de cada libro), `assets/lector27.css` y `libros/lector-v3.js` (lectura en bloques de color y voz por frases).
+- Tableta: es la vista más cuidada (Juan, 24-12), de pie y acostada.
+- No cambian los textos de los resúmenes, ni las claves de avance, ni el ingreso con Google.
+- Libro nuevo: agregar su color, portada y dibujo en `bc27.js`; si no, toma un color de la paleta y su imagen de siempre.
 
 ## Historial reciente
 
@@ -64,3 +74,10 @@ Las 7 «ideas en 1 minuto» las aprobó Juan tal como venían en el prototipo.
 - `MIGRACION_JSON_OTROS_LIBROS_VALIDACION.md` y `PILOTO_JSON_GANA_LA_GUERRA_VALIDACION.md` describen la migración a JSON de octubre; son históricos.
 - La excepción `SLUG_PROGRESO` (`gana-guerra`) se mantiene por compatibilidad con avances antiguos.
 - `acceso.html` y `README.md` no se revisaron en el rediseño.
+
+## 24-12-2026 · Forma de app (diseño 2027, sin publicar)
+- «Hoy» es una mesa de lectura: lámpara de escritorio, el libro que se lee sobre otros dos del estante y ventana (luna de noche, sol de día). La práctica y la idea son papeles sobre la mesa. Escena y objetos del menú: `assets/escena27.js`.
+- El menú va abajo en todas las pantallas, también en PC, con los objetos parados en el borde de la mesa. No copiar la barra de STARS.
+- Descubrir pasa de lado. «Mapa» en el lector muestra el libro por partes. Sin pie de página dentro de la app.
+- Al abrir un libro queda tapado hasta que carga el lector nuevo, para que no se vea el diseño anterior.
+- La lámpara del estante va grande, en proporción con los libros. El mapa del libro trae «Volver a la portada».

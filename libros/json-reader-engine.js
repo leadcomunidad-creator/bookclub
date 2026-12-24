@@ -3,7 +3,17 @@
   'use strict';
   var DATA_URL = window.BOOKCLUB_JSON_READER_DATA_URL || './gana-la-guerra-en-tu-mente-json-piloto.json';
   var FALLBACK_URL = window.BOOKCLUB_JSON_READER_FALLBACK_URL || './gana-la-guerra-en-tu-mente.html';
+  /* Mientras abre, el libro queda tapado con el fondo de BOOKCLUB: así no se alcanza a ver el diseño anterior del resumen. */
+  var raiz = document.documentElement, dia = false; try { dia = localStorage.getItem('bookclub-theme') === 'light'; } catch (e) {}
+  var tapa = document.createElement('style');
+  tapa.textContent = 'html.bc-abriendo,html.bc-abriendo body{background:' + (dia ? '#F2EDE4' : '#1B2145') + '!important}html.bc-abriendo body>*{visibility:hidden!important}';
+  document.head.appendChild(tapa); raiz.classList.add('bc-abriendo');
+  var faltan = 2;
+  function destapar() { raiz.classList.remove('bc-abriendo'); }
+  window.BOOKCLUB_DESTAPAR = function () { if (--faltan === 0) destapar(); };
+  setTimeout(destapar, 8000);
   function fail() {
+    destapar();
     document.body.innerHTML = '<main id="json-reader-error"><p>No se pudo cargar esta versión JSON.</p><a href="' + FALLBACK_URL + '">Abrir HTML original</a></main>';
   }
   function agruparMenu(groups) {
@@ -311,8 +321,8 @@
     /* Lector v3 (rediseño): capa de presentación sobre este motor; no cambia el texto ni el avance. */
     window.BOOKCLUB_LECTOR_META = payload.meta || {};
     window.BOOKCLUB_LECTOR_READER = { identidad_visual: payload.reader.identidad_visual || null };
-    var lectorV3 = document.createElement('script'); lectorV3.src = './lector-v3.js';
-    document.body.appendChild(lectorV3);
+    var hoja27 = document.createElement('link'); hoja27.rel = 'stylesheet'; hoja27.onload = hoja27.onerror = window.BOOKCLUB_DESTAPAR; hoja27.href = '../assets/lector27.css'; document.head.appendChild(hoja27);
+    ['../assets/bc27.js', './lector-v3.js'].forEach(function (src) { var s = document.createElement('script'); s.src = src; s.async = false; s.onerror = destapar; if (src === './lector-v3.js') s.onload = window.BOOKCLUB_DESTAPAR; document.body.appendChild(s); });
     if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('../sw.js').catch(function () {}); });
     function refrescar() { if (typeof cargarProg==='function') { cargarProg(); if (typeof pintarProg==='function') pintarProg(); } }
     window.addEventListener('bookclub-sync-ready', refrescar);
