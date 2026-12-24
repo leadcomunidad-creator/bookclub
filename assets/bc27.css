@@ -155,6 +155,8 @@ body.descubrir{overflow:hidden}
 .grupo-head span{font-size:.98rem;color:var(--ink-3)}
 .lampara{position:absolute;left:50%;top:48px;transform:translateX(-50%);width:var(--lamp);height:calc(var(--lamp)*.5667);overflow:visible;pointer-events:none}
 .lc{stroke:var(--ink)}.ls{fill:var(--ink)}.lb{fill:var(--M)}
+/* Luz de la lámpara: clara y suave, detrás de los libros (pedido de Juan, 24-12) */
+.lz{stop-color:#FFDC8C;stop-opacity:.36}.lz.fin{stop-opacity:0}.grupo.lit .repisas{position:relative;z-index:1}
 .lomos{display:flex;align-items:flex-end;gap:5px;min-height:var(--rh,230px);padding:12px 4px 0}
 .grupo.lit .lomos{justify-content:center}
 .tabla{height:10px;margin:0 calc(clamp(12px,3vw,32px)*-1) 14px;background:var(--ink)}
