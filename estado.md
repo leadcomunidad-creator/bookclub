@@ -80,3 +80,4 @@ Las 7 «ideas en 1 minuto» las aprobó Juan tal como venían en el prototipo.
 - El menú va abajo en todas las pantallas, también en PC, con los objetos parados en el borde de la mesa. No copiar la barra de STARS.
 - Descubrir pasa de lado. «Mapa» en el lector muestra el libro por partes. Sin pie de página dentro de la app.
 - Al abrir un libro queda tapado hasta que carga el lector nuevo, para que no se vea el diseño anterior.
+- La lámpara del estante va grande, en proporción con los libros. El mapa del libro trae «Volver a la portada».
