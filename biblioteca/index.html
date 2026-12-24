@@ -41,8 +41,6 @@ try{if(localStorage.getItem('bookclub-theme')==='light'){document.documentElemen
 </header>
 
 <main id="app" aria-live="polite"></main>
-<footer class="wrap pie-lhs"><p>© <span data-anio>2026</span> LHSCOL · Manizales, Colombia. Hecho con <span class="cor">♥</span> en el Eje Cafetero.</p><p><a href="https://lhscolweb.netlify.app/" target="_top">Un solo link</a> · <a href="https://instagram.com/lhscol" target="_blank" rel="noopener">@lhscol</a> · <a href="https://lhscolweb.netlify.app/staff" target="_top" aria-label="Staff" title="Staff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></a></p></footer>
-<script>document.querySelectorAll('[data-anio]').forEach(function(e){e.textContent=new Date().getFullYear()});</script>
 
 <nav class="tabbar" aria-label="Navegación de BOOKCLUB"><button type="button" data-ir="hoy"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/></svg></span>Hoy</button><button type="button" data-ir="descubrir"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9L12 18.5l-1.9-5.6L4.5 11l5.6-1.9z"/></svg></span>Descubrir</button><button type="button" data-ir="biblioteca"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="3.6" height="15" rx=".8"/><rect x="9.2" y="4.5" width="3.6" height="15" rx=".8"/><path d="M15 5.3l3.3-.9 2.6 14.6-3.3.7z"/></svg></span>Biblioteca</button><button type="button" data-ir="ideas"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0012 3z"/></svg></span>Ideas</button></nav>
 
@@ -212,9 +210,12 @@ function vDescubrir(){
    '<div class="idea-top"><span class="mini con-borde">'+portada(b)+'</span><div><b>'+esc(b.t)+'</b><span>'+esc(b.a)+' · '+hm(b.min)+'</span></div><button class="lupa" type="button" data-ir="buscar" aria-label="Buscar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button></div>'+
    '<div class="idea-body"><span class="k">Una idea en 1 minuto</span><h2>'+esc(b.idea.titular)+'</h2>'+(b.idea.texto?'<p>'+esc(b.idea.texto)+'</p>':'')+'</div>'+
    '<div class="idea-acc"><button class="btn guardar" type="button" data-guardar="'+esc(b.id)+'" aria-pressed="'+g+'">'+MARCADOR+'<span>'+(g?'Guardado':'Guardar')+'</span></button><button class="btn" type="button" data-abrir="'+esc(b.id)+'">'+(pct(b)>0?'Seguir leyendo':'Empezar el libro')+'</button></div>'+
-   '<p class="pista">'+(i<xs.length-1?'Desliza hacia arriba para la siguiente idea':'')+'</p></div></section>'}).join('')+'</div>';
-  if(S.foco){var f=document.getElementById('feed'),t=f.querySelector('[data-id="'+CSS.escape(S.foco)+'"]');if(t)f.scrollTop=t.offsetTop;S.foco=null}
+   '<div class="paso-idea"><button type="button" data-paso="-1"'+(i?'':' disabled')+'>Anterior</button><span>'+(i+1)+' de '+xs.length+'</span><button type="button" data-paso="1"'+(i<xs.length-1?'':' disabled')+'>Siguiente</button></div></div></section>'}).join('')+'</div>';
+  if(S.foco){var f=document.getElementById('feed'),t=f.querySelector('[data-id="'+CSS.escape(S.foco)+'"]');if(t)f.scrollLeft=t.offsetLeft;S.foco=null}
 }
+
+/* Las ideas pasan de lado, como historias: deslizando, tocando el borde, con Anterior y Siguiente o con las flechas del teclado */
+function pasarIdea(d){var f=document.getElementById('feed');if(!f)return;var i=Math.round(f.scrollLeft/f.clientWidth)+d;if(i<0||i>=f.children.length)return;f.scrollTo({left:i*f.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 
 /* ═══ Biblioteca · Mi estante ═══ */
 function vBiblioteca(){
@@ -364,6 +365,8 @@ document.addEventListener('click',function(e){
  var gu=t.closest('[data-guardar]');if(gu){var b2=B[gu.dataset.guardar];if(b2&&guardar(b2)){gu.setAttribute('aria-pressed','true');var sp=gu.querySelector('span');if(sp)sp.textContent='Guardado';else gu.textContent='Ya está en tu estante'}return}
  var qu=t.closest('[data-quitar]');if(qu){var b3=B[qu.dataset.quitar];cerrarCapas();if(b3){quitar(b3);vBiblioteca()}return}
  var id=t.closest('[data-idea]');if(id){ir('descubrir',{foco:id.dataset.idea});return}
+ var ps=t.closest('[data-paso]');if(ps){pasarIdea(+ps.dataset.paso);return}
+ var ib=t.closest('.idea');if(ib&&!t.closest('button')&&!String(getSelection())){var x=e.clientX/innerWidth;if(x>.68)pasarIdea(1);else if(x<.32)pasarIdea(-1);return}
  var r=t.closest('[data-ir]');if(r){e.preventDefault();ir(r.dataset.ir);return}
  var li=t.closest('[data-libro]');if(li&&B[li.dataset.libro]){hoja(B[li.dataset.libro],li);return}
  var fi=t.closest('[data-f]');if(fi){S.filtro=fi.dataset.f;vBiblioteca();return}
@@ -374,6 +377,7 @@ document.addEventListener('click',function(e){
    clearTimeout(manoT);manoT=setTimeout(function(){enMano(bm)},mi.classList.contains('lomo')&&!matchMedia('(prefers-reduced-motion: reduce)').matches?260:0);return}
 });
 document.addEventListener('keydown',function(e){
+ if(S.view==='descubrir'&&!document.getElementById('panel-menu')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();pasarIdea(e.key==='ArrowRight'?1:-1);return}
  if(e.key==='Escape'){if(document.getElementById('panel-menu')){menu(false);document.getElementById('menu-btn').focus();return}cerrarCapas();return}
  if(e.key==='Tab'){var v=document.getElementById('mano')||document.getElementById('velo')||document.getElementById('panel-menu');if(!v)return;var f=v.querySelectorAll('button,a[href],input');if(!f.length)return;var a=f[0],z=f[f.length-1];
   if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}

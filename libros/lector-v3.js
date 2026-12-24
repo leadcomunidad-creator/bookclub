@@ -61,7 +61,7 @@
 
   /* ── Estructura: barra superior, contenido, lado y audio ── */
   var ICO_ATRAS = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
-  var ICO_TOC = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg>';
+  var ICO_TOC = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18.500" r="2.500"/><circle cx="18" cy="5.500" r="2.500"/><path d="M8.500 18.500H15a3.250 3.250 0 0 0 0-6.500H9a3.250 3.250 0 0 1 0-6.500h6.500"/></svg>';
   var PLAY = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
   var PAUSA = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>';
 
@@ -72,14 +72,14 @@
   var top = document.createElement('header');
   top.className = 'bc3-top';
   top.innerHTML = '<div class="bc3-top-in"><button class="bc3-atras" type="button" id="bc3-atras">' + ICO_ATRAS + 'Biblioteca</button>' +
-    '<div class="bc3-der"><button class="bc3-ib bc3-solo-movil" type="button" id="bc3-btn-toc" aria-label="Contenido" aria-expanded="false" aria-controls="bc3-toc">' + ICO_TOC + '</button>' +
+    '<div class="bc3-der"><button class="bc3-ib bc3-mapa bc3-solo-movil" type="button" id="bc3-btn-toc" aria-expanded="false" aria-controls="bc3-toc">' + ICO_TOC + 'Mapa</button>' +
     '<button class="bc3-ib" type="button" id="bc3-aa" aria-label="Tamaño de letra">Aa</button>' +
     '<button class="bc3-ib" type="button" id="bc3-tema" aria-label="Cambiar tema"></button></div></div>' +
     '<div class="bc3-prog" aria-hidden="true"><i id="bc3-prog"></i></div>';
   document.body.appendChild(top);
 
   var toc = document.createElement('nav');
-  toc.className = 'bc3-toc'; toc.id = 'bc3-toc'; toc.setAttribute('aria-label', 'Contenido');
+  toc.className = 'bc3-toc'; toc.id = 'bc3-toc'; toc.setAttribute('aria-label', 'Mapa del libro');
   document.body.appendChild(toc);
 
   if (HAY_VOZ) {
@@ -92,32 +92,52 @@
     document.body.classList.add('bc3-voz');
   }
 
-  /* Contenido: se arma con el índice que ya tiene el libro */
+  /* Mapa del libro: las partes y los capítulos que ya trae el índice, con lo leído y dónde va */
   var TITULOS = {}, NUMS = {};
+  function partesDelMapa() {
+    var de = {};
+    Array.prototype.forEach.call(document.querySelectorAll('.mapa-parte'), function (p) {
+      var o = p.querySelector('.mapa-ord'), n = p.querySelector('.mapa-nom');
+      var g = { o: o ? limpio(o.textContent) : '', n: n ? limpio(n.textContent) : '' };
+      Array.prototype.forEach.call(p.querySelectorAll('.mapa-cap'), function (c) { var m = /irA\('([^']+)'\)/.exec(c.getAttribute('onclick') || ''); if (m) de[m[1]] = g; });
+    });
+    if (!Object.keys(de).length) Array.prototype.forEach.call(document.querySelectorAll('.toc .toc-grid'), function (r) {
+      var l = r.previousElementSibling; if (!l || !/toc-(sec|grupo-label)/.test(l.className)) return;
+      var g = { o: '', n: limpio(l.textContent) };
+      Array.prototype.forEach.call(r.querySelectorAll('.toc-btn'), function (c) { var m = /irA\('([^']+)'\)/.exec(c.getAttribute('onclick') || ''); if (m) de[m[1]] = g; });
+    });
+    var cuenta = {}; Object.keys(de).forEach(function (k) { var n = de[k].n; cuenta[n] = (cuenta[n] || 0) + 1; });
+    Object.keys(de).forEach(function (k) { if (cuenta[de[k].n] < 2) delete de[k]; });
+    return de;
+  }
   function armarToc() {
     var panel = $('menu-panel');
-    var h = '<h2>Contenido</h2>';
+    var h = '<h2>Mapa del libro</h2><p class="bc3-de" id="bc3-cuanto"></p><div class="bc3-ruta">';
     if (panel) {
-      var visto = {};
-      Array.prototype.forEach.call(panel.querySelectorAll('.menu-seccion-label, .menu-item'), function (el) {
-        if (el.classList.contains('menu-seccion-label')) return;
-        var id = el.dataset.page; if (id === 'portada' || visto[id]) return; visto[id] = 1;
-        var n = el.querySelector('.menu-item-num'), t = el.querySelector('.menu-item-titulo');
+      var visto = {}, de = partesDelMapa(), antes = null;
+      Array.prototype.forEach.call(panel.querySelectorAll('.menu-item'), function (el) {
+        var id = el.dataset.page; if (!id || id === 'portada' || visto[id]) return; visto[id] = 1;
+        var t = el.querySelector('.menu-item-titulo'), g = de[id];
         TITULOS[id] = t ? limpio(t.textContent) : id; NUMS[id] = (/^cap(\d+)$/.exec(id) || [])[1] || '';
-        h += '<button type="button" class="it" data-pag="' + esc(id) + '"><span class="n">' + esc(NUMS[id]) + '</span><span>' + esc(TITULOS[id]) + '</span></button>';
+        if (!g && antes) h += '<hr class="bc3-corte">';
+        if (g && g !== antes && g.n) h += '<h3 class="bc3-parte">' + (g.o ? '<small>' + esc(g.o) + '</small>' : '') + esc(g.n) + '</h3>';
+        antes = g || null;
+        h += '<button type="button" class="it" data-pag="' + esc(id) + '"><span class="n">' + (esc(NUMS[id]) || '<i></i>') + '</span><span>' + esc(TITULOS[id]) + '</span></button>';
       });
     }
-    h += '<button type="button" class="cero" id="bc3-cero">Empezar el libro de cero</button>';
+    h += '</div><button type="button" class="cero" id="bc3-cero">Empezar el libro de cero</button>';
     toc.innerHTML = h;
   }
   function pintarToc() {
-    var actual = paginaActualId();
+    var actual = paginaActualId(), n = 0, k = 0;
     Array.prototype.forEach.call(toc.querySelectorAll('button.it'), function (b) {
       var id = b.dataset.pag, r = typeof window.ratioDe === 'function' ? window.ratioDe(id) : 0, hecho = r >= 0.95;
+      n++; if (hecho) k++;
       b.classList.toggle('hecho', hecho);
       if (hecho) b.setAttribute('aria-label', TITULOS[id] + ', leído'); else b.removeAttribute('aria-label');
       if (id === actual) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
     });
+    $('bc3-cuanto').textContent = k ? 'Llevas ' + k + ' de ' + n : n + ' paradas';
   }
   function abrirToc(abrir) {
     toc.classList.toggle('abierto', !!abrir);
