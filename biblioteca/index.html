@@ -195,7 +195,7 @@ function vHoy(){
   document.body.classList.add('en-hoy');
   /* Debajo del libro que lee van otros dos: primero los de su estante, luego los demás de la colección */
   var peso={leyendo:0,porleer:1,leido:2},otros=L.filter(function(o){return o.id!==b.id}).sort(function(x,y){var p=function(o){var e=stOf(o);return e?peso[e]:3};return p(x)-p(y)});
-  app.innerHTML='<div class="mesa27 view"><h1 class="solo-voz">'+sal+(n?', '+esc(n):'')+'.</h1><button class="escena27" type="button" data-abrir="'+esc(b.id)+'" aria-label="'+(nuevo?'Empezar a leer ':'Seguir leyendo ')+esc(b.t)+'">'+ESCENA27.svg(b,otros)+'</button>'+
+  app.innerHTML='<div class="mesa27 view"><h1 class="hola27">Hola'+(n?', '+esc(n):'')+'.</h1><button class="escena27" type="button" data-abrir="'+esc(b.id)+'" aria-label="'+(nuevo?'Empezar a leer ':'Seguir leyendo ')+esc(b.t)+'">'+ESCENA27.svg(b,otros)+'</button>'+
   '<section class="lee27"><p class="k" id="hoy-linea">'+(nuevo?'Empieza aquí':'Sigue leyendo')+'</p><h2 id="hoy-titulo">'+esc(b.t)+'</h2><button class="btn" type="button" data-abrir="'+esc(b.id)+'">'+(nuevo?'Empezar a leer':'Seguir leyendo')+'</button></section>'+
   '<div class="papeles"><button class="papel" type="button" id="hoy-practica" hidden></button>'+(I?'<button class="papel mostaza" type="button" data-idea="'+esc(I.id)+'"><span class="k">Una idea en 1 minuto</span><b>'+esc(I.idea.titular)+'</b></button>':'')+'</div></div>';
   detalleLectura(b).then(function(d){

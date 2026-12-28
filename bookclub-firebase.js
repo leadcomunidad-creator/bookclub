@@ -147,7 +147,10 @@
 
   async function signInWithGoogle() {
     if (!auth) throw new Error('No se pudo iniciar el servicio de acceso.');
-    return fbAuth.signInWithPopup(auth, new fbAuth.GoogleAuthProvider());
+    auth.languageCode = 'es';
+    var google = new fbAuth.GoogleAuthProvider();
+    google.setCustomParameters({ prompt: 'select_account' }); /* «Elige una cuenta», igual en STARS, THE WAY y BOOKCLUB */
+    return fbAuth.signInWithPopup(auth, google);
   }
   async function signOut() {
     if (auth) await fbAuth.signOut(auth);
