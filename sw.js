@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'bookclub-v38-lampara-encendida';
+const CACHE_VERSION = 'bookclub-v39-nombre-app';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const CORE_ASSETS = [

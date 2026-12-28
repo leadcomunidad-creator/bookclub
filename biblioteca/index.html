@@ -5,7 +5,7 @@
 <script>if(window.top===window)window.location.replace('/');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>BOOKCLUB</title>
+<title>BOOKCLUB App</title>
 <meta name="theme-color" content="#1B2145" id="theme-color-meta">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -345,7 +345,7 @@ function render(){
  ({hoy:vHoy,descubrir:vDescubrir,biblioteca:vBiblioteca,disponibles:vDisponibles,buscar:vBuscar,ideas:vIdeas}[S.view]||vHoy)();
  var tab={buscar:'biblioteca',disponibles:'biblioteca'}[S.view]||S.view;
  document.querySelectorAll('.tabbar button').forEach(function(b){if(b.dataset.ir===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
- document.title={hoy:'Hoy',descubrir:'Descubrir',biblioteca:'Mi estante',disponibles:'Disponibles',buscar:'Buscar',ideas:'Ideas'}[S.view]+' · BOOKCLUB';
+ document.title='BOOKCLUB App';
  try{history.replaceState(null,'','/biblioteca/#'+S.view);sessionStorage.setItem('bookclub-vista',S.view)}catch(e){}
  window.scrollTo(0,0);
 }
