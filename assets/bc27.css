@@ -271,7 +271,7 @@ body.app.descubrir>.pie-lhs{display:none}
 /* La app dentro de la entrada (sesión recordada) */
 #bookclub-app{display:none;position:fixed;inset:0;z-index:1000;background:var(--bg)}
 #bookclub-app iframe{display:block;width:100%;height:100%;border:0}
-#bookclub-app.is-loading::before{content:'Abriendo tu biblioteca…';position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:700 1.6rem var(--serif);letter-spacing:-.03em}
+#bookclub-app.is-loading::before{content:'';position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:700 1.6rem var(--serif);letter-spacing:-.03em}
 body.bookclub-app-open{overflow:hidden}
 body.bookclub-app-open>header,body.bookclub-app-open>main,body.bookclub-app-open>footer,html.bookclub-app-pending body>header,html.bookclub-app-pending body>main,html.bookclub-app-pending body>footer{display:none!important}
 body.bookclub-app-open #bookclub-app,html.bookclub-app-pending #bookclub-app{display:block}
@@ -364,3 +364,8 @@ body.en-hoy{overflow-x:clip}body.en-hoy .header{background:none}
 @media(min-width:640px) and (max-width:899px) and (min-height:501px){.puerta .hbar{min-height:76px;padding-inline:40px}.puerta .btn{height:54px;font-size:18px;padding:0 26px}}
 @media(min-width:900px){.puerta .hbar{min-height:72px}}
 @media(min-width:640px){.hola27{left:max(40px,calc(50vw - 550px))}}
+
+/* 28-dic-2026 · La transición: la lámpara baja y se prende sobre los libros (assets/abre27.js) */
+.abre27{position:fixed;inset:0;z-index:1001;overflow:hidden;background:var(--bg)}
+.abre27 svg{position:absolute;inset:0;display:block}.abre27 .lom{position:absolute;z-index:1;pointer-events:none}
+.abre27 .suelo{position:absolute;inset:auto 0 0;background:#97A4E6}

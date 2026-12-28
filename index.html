@@ -95,6 +95,7 @@ window.BookclubAviso=(function(){
 })();
 </script>
 
+<script src="/assets/abre27.js"></script>
 <script src="bookclub-firebase.js"></script>
 <script>
 /* Ingreso: «Ingresar» y «Entrar a BOOKCLUB» llaman directo a Google dentro del gesto del clic.
@@ -116,11 +117,13 @@ window.BookclubAviso=(function(){
   function rutaBiblioteca(){return modoApp?'/biblioteca/?open=biblioteca':'/biblioteca/'}
   function abrirBiblioteca(ruta,forzar){
     if(window.BookclubFicha)window.BookclubFicha.cerrar();
+    window.BCABRE.empieza(frame);
     document.body.classList.add('bookclub-app-open');
     document.documentElement.classList.remove('bookclub-app-pending');
     if(forzar||!frame.hasAttribute('src')){shell.classList.add('is-loading');frame.src=ruta||rutaBiblioteca();}
   }
   function cerrarBiblioteca(){
+    window.BCABRE.quita();
     shell.classList.remove('is-loading');
     document.body.classList.remove('bookclub-app-open');
     document.documentElement.classList.remove('bookclub-app-pending');
@@ -140,7 +143,7 @@ window.BookclubAviso=(function(){
   function ingresar(btn){
     if(conSesion()){abrirBiblioteca();return;}
     if(btn.getAttribute('aria-busy')==='true')return;
-    btn.setAttribute('aria-busy','true');btn.textContent='Abriendo Google…';
+    btn.setAttribute('aria-busy','true');
     var intento;
     try{intento=window.BookclubSync.signInWithGoogle()}catch(error){intento=Promise.reject(error)}
     Promise.resolve(intento).then(function(){restaurar(btn)},function(error){
