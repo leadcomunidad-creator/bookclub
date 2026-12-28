@@ -246,24 +246,26 @@ body.app.descubrir>.pie-lhs{display:none}
 .lom .lar{flex-grow:1.5}.lom .lar span{font-size:13.5px}
 .lom .inc{border-radius:9px;transform:rotate(-7deg);transform-origin:100% 100%;margin-left:30px}
 .lamp{position:absolute;width:72px;height:88px;right:16%;bottom:calc(min(100%,470px)*.86)}
-.piso{background:var(--ink);color:var(--bg);padding:20px 20px 22px}
-.piso .btn{width:100%;min-height:56px;font-size:1.08rem;background:var(--bg);border-color:var(--bg);color:var(--ink)}
+.piso{background:#97A4E6;color:#1B2145;padding:20px 20px 22px}
+.piso .btn{width:100%;min-height:56px;font-size:1.08rem;background:#1B2145;border-color:#1B2145;color:#F2EDE4}
 .bpc{display:none}
+/* 28 dic 2026: la misma puerta en STARS, THE WAY y BOOKCLUB */
+.puerta .hbar{max-width:none;width:100%;padding-inline:16px;box-sizing:border-box}.puerta .btn{height:46px;min-height:0;padding:0 22px;font-size:16px;background:#F2EDE4;border-color:#F2EDE4;color:#1B2145}:root[data-theme="light"] .puerta .btn{background:#1B2145;border-color:#1B2145;color:#F2EDE4}
 .pie-ent{background:var(--ink);color:var(--bg);padding:8px 0 28px}
 @media(max-height:700px) and (max-width:899px){.wm{font-size:min(28vw,8rem)}.lema{font-size:1.4rem;margin-top:12px}.lamp{height:62px}}
 @media(min-width:640px) and (max-width:899px){.et{padding-top:26px}.wm{font-size:min(31vw,24vh)}.lema{font-size:min(2.3rem,4.3vw);margin-top:26px}.repi{margin-top:34px}.lom{height:min(100%,600px);gap:6px}.lamp{width:112px;height:373px;right:6%;overflow:visible;bottom:calc(min(100%,600px)*.83)}.piso{padding:26px 48px 30px}.piso .btn{min-height:66px;font-size:1.25rem}.repi,.et{margin-inline:auto;width:calc(100% - 96px)}.et{padding-inline:0}.lom button{border-radius:13px 13px 0 0}.lom span{font-size:25px}.lom .lar span{font-size:21px}.lom .inc{margin-left:48px}}
 @media(min-width:900px){
-  .ent{display:grid;grid-template:minmax(0,1fr) 74px/minmax(0,.8fr) minmax(0,1fr);column-gap:64px;width:100%}
-  .et{padding:0 0 0 max(40px,calc(50vw - 574px));align-self:center}
-  .wm{font-size:min(11.2rem,15.5vw,27vh)}
-  .lema{white-space:nowrap;font-size:min(1.75rem,2.1vw)}
-  .repi{margin:0 max(24px,calc(50vw - 556px)) 0 0;height:100%}
+  .puerta .hbar{min-height:72px;padding-inline:max(40px,5vw)}.ent{height:calc(100svh - 72px - env(safe-area-inset-top,0px))!important;min-height:0;display:grid;grid-template:minmax(0,1fr) clamp(56px,9vh,96px)/minmax(0,.8fr) minmax(0,1fr);column-gap:64px;width:100%}
+  .et{padding:0 0 0 max(40px,5vw);align-self:center}
+  .wm{font-size:min(15.5vw,27vh)}
+  .lema{white-space:nowrap;font-size:clamp(20px,min(2.3vw,4.4vh),44px)}
+  .repi{margin:0 max(40px,5vw) 0 0;height:100%}
   .lom{gap:8px;height:min(88%,650px)}.lom button{border-radius:15px 15px 0 0}
   .lom span{font-size:clamp(19px,2vw,27px)}.lom .lar span{font-size:clamp(16px,1.6vw,22px)}
   .lom .inc{border-radius:15px;margin-left:clamp(36px,4.5vw,62px)}
   .lamp{width:112px;height:373px;overflow:visible;right:15%;bottom:calc(min(88%,650px)*.84)}
   .piso{grid-column:1/-1;padding:0}.bcel{display:none!important}
-  .bpc{display:inline-flex;margin-top:30px;min-height:56px;padding:0 30px;font-size:1.08rem}
+  .bpc{display:inline-flex;margin-top:32px;min-height:56px;min-width:224px;padding:0 30px;font-size:17px;background:#97A4E6;border-color:#97A4E6;color:#1B2145}
 }
 
 /* La app dentro de la entrada (sesión recordada) */
@@ -309,6 +311,7 @@ body.descubrir,body.en-hoy{padding-bottom:0!important}
 body.en-hoy{overflow-x:clip}body.en-hoy .header{background:none}
 .mesa27{--muro:var(--K);position:relative;overflow:clip;background:var(--mesa);min-height:calc(100dvh - var(--hb,64px) - env(safe-area-inset-top,0px));margin-top:calc(var(--sube)*-1);padding-bottom:calc(var(--tb) + 18px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;color:var(--K);--sube:30px}
 :root[data-theme="light"] .mesa27{--muro:var(--N)}
+.hola27{position:absolute;z-index:2;left:16px;top:calc(var(--sube) + 2px);margin:0;font:600 1.0625rem/1.2 var(--sans);letter-spacing:0;color:var(--ink);pointer-events:none}
 .escena27{display:block;width:100%;height:min(83.8vw,40dvh);border:0;padding:0;background:none;position:relative}
 .escena27 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .escena27:focus-visible{outline:none}.escena27:focus-visible+.lee27 .btn{outline:2.5px solid var(--K);outline-offset:3px}
@@ -358,3 +361,5 @@ body.en-hoy{overflow-x:clip}body.en-hoy .header{background:none}
 /* Biblioteca: la lámpara del estante, en proporción con los libros */
 @media(min-width:640px){.mueble{--lamp:290px}.lampara{top:44px}}
 @media(min-width:1000px) and (max-height:900px){.mueble{--lamp:250px}.lampara{top:34px}.pagina{padding-top:14px;gap:18px}.pagina .titulo{font-size:clamp(2.6rem,7.4vh,4rem)}}
+@media(min-width:640px) and (max-width:899px) and (min-height:501px){.puerta .hbar{min-height:76px;padding-inline:40px}.puerta .btn{height:54px;font-size:18px;padding:0 26px}}
+@media(min-width:900px){.puerta .hbar{min-height:72px}}

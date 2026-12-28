@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'bookclub-v40-nombre-al-instalar';
+const CACHE_VERSION = 'bookclub-v41-entrada-comun';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const CORE_ASSETS = [
