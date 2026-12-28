@@ -1,5 +1,6 @@
 /* 28-dic-2026 · La transición de BOOKCLUB: los mismos libros de la portada; la lámpara baja y se prende.
-   Larga (2 s) cuando la persona acaba de ingresar; corta cuando ya tenía su cuenta. Se va cuando la app está pintada. */
+   El mismo ritmo de STARS y THE WAY, recién ingrese o ya tenga su cuenta:
+   quieto 0,5 s, se mueve 2,2 s, descansa 0,7 s y sube como un telón, cuando la app ya está pintada. */
 (function(){
 var caja=null,vista=false,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function monta(){
@@ -15,15 +16,15 @@ function monta(){
   return{lom:c,cae:caja.querySelector('.cae'),cono:caja.querySelector('.cono'),foco:caja.querySelector('.foco'),dx:centro,alto:ly+30,desde:desde}}
 function quita(){if(caja){caja.remove();caja=null}}
 function sale(){if(!caja)return;var c=caja;caja=null;c.style.pointerEvents='none';if(quieto||!c.animate){c.remove();return}
-  c.animate([{opacity:1},{opacity:0}],{duration:280,fill:'forwards'}).onfinish=function(){c.remove()}}
+  c.animate([{transform:'none'},{transform:'translateY(-100%)'}],{duration:650,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'}).onfinish=function(){c.remove()}}
 function pintada(f){try{return !!f.contentDocument.querySelector('#app .view,.mesa27')}catch(e){return true}}
 window.BCABRE={quita:quita,empieza:function(frame){
   if(vista)return;vista=true;var m;try{m=monta()}catch(e){}if(!m)return;
-  var dur=m.desde?2000:900,t0=Date.now(),e='cubic-bezier(.3,.9,.3,1)';
+  var dur=3400,t0=Date.now(),e='cubic-bezier(.45,0,.2,1)';
   if(quieto||!m.cae.animate){m.lom.style.transform='translateX('+m.dx+'px)';m.cono.setAttribute('opacity','.32');dur=300}
   else{
-    m.lom.animate([{transform:'none'},{transform:'translateX('+m.dx+'px)'}],{duration:dur*.42,easing:e,fill:'both'});
-    m.cae.animate([{transform:'translateY(-'+m.alto+'px)'},{transform:'none'}],{duration:dur*.45,easing:e,fill:'both'});
-    [[m.cono,.32],[m.foco,1]].forEach(function(x){x[0].animate([{opacity:x[1]===1?.25:0,offset:0},{opacity:x[1]===1?.25:0,offset:.5},{opacity:x[1],offset:.53},{opacity:x[1]*.35,offset:.58},{opacity:x[1],offset:.64},{opacity:x[1],offset:1}],{duration:dur,fill:'both'})})}
+    m.lom.animate([{transform:'none'},{transform:'translateX('+m.dx+'px)'}],{delay:500,duration:1300,easing:e,fill:'both'});
+    m.cae.animate([{transform:'translateY(-'+m.alto+'px)'},{transform:'none'}],{delay:500,duration:1400,easing:e,fill:'both'});
+    [[m.cono,.32],[m.foco,1]].forEach(function(x){x[0].animate([{opacity:x[1]===1?.25:0,offset:0},{opacity:x[1]===1?.25:0,offset:.66},{opacity:x[1],offset:.69},{opacity:x[1]*.35,offset:.75},{opacity:x[1],offset:.82},{opacity:x[1],offset:1}],{delay:500,duration:2200,fill:'both'})})}
   (function mira(){if(!caja)return;var t=Date.now()-t0;if(t>=dur&&pintada(frame)||t>9000)sale();else setTimeout(mira,60)})()}};
 })();
