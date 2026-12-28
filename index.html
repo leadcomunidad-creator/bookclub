@@ -95,7 +95,7 @@ window.BookclubAviso=(function(){
 })();
 </script>
 
-<script src="/assets/abre27.js"></script>
+<script src="/assets/abre27.js"></script><script src="/assets/cuenta27.js"></script>
 <script src="bookclub-firebase.js"></script>
 <script>
 /* Ingreso: «Ingresar» y «Entrar a BOOKCLUB» llaman directo a Google dentro del gesto del clic.
@@ -145,12 +145,14 @@ window.BookclubAviso=(function(){
     if(btn.getAttribute('aria-busy')==='true')return;
     btn.setAttribute('aria-busy','true');
     var intento;
-    try{intento=window.BookclubSync.signInWithGoogle()}catch(error){intento=Promise.reject(error)}
+    /* tocó antes de que cargara el ingreso: se espera y se abre Google apenas esté */
+    var S=window.BookclubSync,entra=function(){return conSesion()?null:S.signInWithGoogle()};
+    try{intento=S.cargado?entra():Promise.race([S.ready,new Promise(function(r){setTimeout(r,4500)})]).then(entra)}catch(error){intento=Promise.reject(error)}
     Promise.resolve(intento).then(function(){restaurar(btn)},function(error){
       restaurar(btn);
       if(error&&CANCELADO.indexOf(error.code)>-1)return;
       console.error('No fue posible abrir Google.',error);
-      window.BookclubAviso('No pudimos completar el ingreso. Inténtalo de nuevo.');
+      CUENTA27.aviso(CUENTA27.FALLO);
     });
   }
   document.addEventListener('click',function(e){var b=e.target.closest('[data-ingresar]');if(b){e.preventDefault();ingresar(b)}});

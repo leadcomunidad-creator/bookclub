@@ -36,7 +36,7 @@ try{if(localStorage.getItem('bookclub-theme')==='light'){document.documentElemen
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="assets/bc27.css">
-<script src="assets/bc27.js"></script>
+<script src="assets/bc27.js"></script><script src="assets/cuenta27.js"></script>
 <script src="assets/escena27.js"></script>
 <script src="bookclub-firebase.js"></script>
 </head>
@@ -375,7 +375,7 @@ document.addEventListener('click',function(e){
  if(t.closest('#menu-btn')){menu(!document.getElementById('panel-menu'));return}
  var pm=document.getElementById('panel-menu');if(pm&&!t.closest('#panel-menu'))menu(false);
  var tm=t.closest('[data-tema]');if(tm){tema(tm.dataset.tema);return}
- if(t.closest('[data-salir]')){menu(false);var s=window.BookclubSync;if(s&&s.signOut)s.signOut().catch(function(err){console.error(err);aviso('No pudimos cerrar la sesión. Inténtalo de nuevo.')});return}
+ if(t.closest('[data-salir]')){menu(false);CUENTA27.cerrar('#97A4E6',function(){return window.BookclubSync.signOut()});return}
  if(t.closest('[data-cerrar]')){cerrarCapas();return}
  var ab=t.closest('[data-abrir]');if(ab){var b=B[ab.dataset.abrir];if(b){e.preventDefault();abrir(b)}return}
  var gu=t.closest('[data-guardar]');if(gu){var b2=B[gu.dataset.guardar];if(b2&&guardar(b2)){gu.setAttribute('aria-pressed','true');var sp=gu.querySelector('span');if(sp)sp.textContent='Guardado';else gu.textContent='Ya está en tu estante'}return}
